@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+App.config
+Images/
+RememberMe.txt
+TestFolder/
