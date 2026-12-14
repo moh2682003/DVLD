@@ -61,12 +61,14 @@
     </Compile>
     <Compile Include="Bussines Layer\ApplicationType\BussinesApplicationType.cs" />
     <Compile Include="Bussines Layer\Country\CountryBussinesLayer.cs" />
+    <Compile Include="Bussines Layer\LicencesClasses\clsLicenseClass.cs" />
     <Compile Include="Bussines Layer\Person\PersonBussinesscs.cs" />
     <Compile Include="Bussines Layer\TestType\TestTypeBussinesLayer.cs" />
     <Compile Include="Bussines Layer\Users\UsersBussinesLayer.cs" />
     <Compile Include="Data Access Layer\ApplicationType\ApplictionTypeDataLayer.cs" />
     <Compile Include="Data Access Layer\CountryData\CountryDataLayer.cs" />
     <Compile Include="Data Access Layer\DataAccess.cs" />
+    <Compile Include="Data Access Layer\LicensesData\LicensesClassesDataLayer.cs" />
     <Compile Include="Data Access Layer\PersonData\PersonDataLayer.cs" />
     <Compile Include="Data Access Layer\TestType\TestTypeDataLayer.cs" />
     <Compile Include="Data Access Layer\UserData\UserDataLayer.cs" />

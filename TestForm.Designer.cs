@@ -48,7 +48,7 @@
             // 
             // button2
             // 
-            this.button2.Location = new System.Drawing.Point(308, 331);
+            this.button2.Location = new System.Drawing.Point(183, 345);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(145, 39);
             this.button2.TabIndex = 1;
@@ -58,7 +58,7 @@
             // 
             // button3
             // 
-            this.button3.Location = new System.Drawing.Point(528, 331);
+            this.button3.Location = new System.Drawing.Point(414, 345);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(145, 39);
             this.button3.TabIndex = 2;
@@ -76,10 +76,10 @@
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(213, 136);
+            this.dataGridView1.Location = new System.Drawing.Point(88, 37);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.Size = new System.Drawing.Size(240, 150);
+            this.dataGridView1.Size = new System.Drawing.Size(434, 257);
             this.dataGridView1.TabIndex = 4;
             // 
             // TestForm
