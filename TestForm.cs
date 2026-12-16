@@ -1,7 +1,9 @@
 ﻿using DVLD.ApplicationType;
+using DVLD.Bussines_Layer.Application;
 using DVLD.Bussines_Layer.ApplicationType;
 using DVLD.Bussines_Layer.LicencesClasses;
 using DVLD.Bussines_Layer.TestType;
+using DVLD.Data_Access_Layer.Application;
 using DVLD.Data_Access_Layer.ApplicationType;
 using DVLD.Data_Access_Layer.LicensesClassesDataLayer;
 using DVLD.Data_Access_Layer.TestType;
@@ -40,27 +42,22 @@ namespace DVLD
 
         private void button1_Click(object sender, EventArgs e)
         {
-            RememberMeHelper.DeleteLoginInfo(); 
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
-            dataGridView1.DataSource = clsLicenseClass.GetAllLicenses(); 
+            ApplicationDataLayer.UpDateApplication(2, 2, DateTime.Now, 25);
 
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
 
-            string ClassName = string.Empty, ClassDescription = string.Empty;
+            ApplicationDataLayer.AddNewApplication(6055, DateTime.Now, 1, 3, DateTime.Now, 30, 3);
 
-            byte Age = 0, Min = 0, defult = 0;
-            decimal fees  = 0 ;
+            
 
-           clsLicenseClass l =  clsLicenseClass.FindLicense(99);
-
-            MessageBox.Show(l.ClassName + " " + l.ClassDescription +   " " + l.MinimumAllowedAge.ToString() + " " + l.ClassFees.ToString() + " " + l.DefaultValidityLength
-                .ToString()); 
+           
         }
     }
 }

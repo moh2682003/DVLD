@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace DVLD.Bussines_Layer.LicencesClasses
 {
-    public class clsLicenseClass
+    public class LicenseClass
     {
          public int LicenseClassID {  get; set; }
 
@@ -23,7 +23,7 @@ namespace DVLD.Bussines_Layer.LicencesClasses
 
         public decimal ClassFees { get; set; }
 
-        clsLicenseClass ()
+        LicenseClass ()
         {
             this.LicenseClassID = -1; 
             ClassName = string.Empty;
@@ -33,7 +33,7 @@ namespace DVLD.Bussines_Layer.LicencesClasses
             ClassFees = 0;
         }
 
-        clsLicenseClass(int licenseClassID, string className, string classDescription, byte minimumAllowedAge, byte defaultValidityLength, decimal classFees)
+        LicenseClass(int licenseClassID, string className, string classDescription, byte minimumAllowedAge, byte defaultValidityLength, decimal classFees)
         {
             LicenseClassID = licenseClassID;
             ClassName = className;
@@ -48,7 +48,7 @@ namespace DVLD.Bussines_Layer.LicencesClasses
             return LicensesClassesDataLayer.GetAllLicensesClass(); 
         }
 
-        public static clsLicenseClass FindLicense (int ID)
+        public static LicenseClass FindLicense (int ID)
         {
             string ClassName = string.Empty , ClassDescription = string.Empty;
             byte minimumAllowedAge = 0 , defaultValidityLength = 0;
@@ -57,7 +57,7 @@ namespace DVLD.Bussines_Layer.LicencesClasses
             if (LicensesClassesDataLayer.FindLicenses(ID , ref ClassName , ref ClassDescription , 
                 ref minimumAllowedAge , ref Fees  , ref defaultValidityLength))
             { 
-                return new clsLicenseClass (ID , ClassName , ClassDescription , minimumAllowedAge, defaultValidityLength , Fees);
+                return new LicenseClass (ID , ClassName , ClassDescription , minimumAllowedAge, defaultValidityLength , Fees);
             }
             return null;
         }
