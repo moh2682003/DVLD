@@ -1,7 +1,9 @@
 ﻿using DVLD.Data_Access_Layer.Application;
+using DVLD.Helpers;
 using DVLD.UserPresntion;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -17,7 +19,7 @@ namespace DVLD.Bussines_Layer.Application
 
         public int ApplicationTypeID { get; set; }
 
-        public byte ApplicationStatus { get; set; }
+        public enApplicationStatus ApplicationStatus { get; set; }
 
         public DateTime ApplicationDate { get; set; }
 
@@ -31,7 +33,7 @@ namespace DVLD.Bussines_Layer.Application
 
         enMode _Mode = enMode.AddNew;
 
-        clsApplication (int applicationID, int applicationPersonID, int applicationTypeID, byte applicationStatus, DateTime applicationDate, DateTime lastStatusDate, decimal paidFees, int createdUserID, enMode mode)
+        clsApplication (int applicationID, int applicationPersonID, int applicationTypeID, enApplicationStatus applicationStatus, DateTime applicationDate, DateTime lastStatusDate, decimal paidFees, int createdUserID)
         {
             this.ApplicationID = applicationID;
             this.ApplicantPersonID = applicationPersonID;
@@ -41,17 +43,18 @@ namespace DVLD.Bussines_Layer.Application
             this.LastStatusDate = lastStatusDate;
             this.PaidFees = paidFees;
             this.CreatedUserID = createdUserID;
-            this._Mode = mode;
+            this._Mode = enMode.UpDate;
+
         }
 
-       public clsApplication()
+        public clsApplication()
         {
             ApplicationID = -1;
             ApplicantPersonID = -1; ApplicationTypeID = -1;
             _Mode = enMode.AddNew;
             ApplicationDate = DateTime.Now;
             LastStatusDate = DateTime.Now; PaidFees = 0;
-            ApplicationStatus = 1;
+            ApplicationStatus = enApplicationStatus.New;
             CreatedUserID = -1; 
         }
 
@@ -59,14 +62,14 @@ namespace DVLD.Bussines_Layer.Application
         {    
            
             ApplicationID = ApplicationDataLayer.AddNewApplication(this.ApplicantPersonID, this.ApplicationDate,
-            this.ApplicationTypeID, this.ApplicationStatus, this.LastStatusDate, this.PaidFees, this.CreatedUserID ) ;
+            this.ApplicationTypeID, (byte)this.ApplicationStatus, this.LastStatusDate, this.PaidFees, this.CreatedUserID ) ;
             
             return ApplicationID != -1 ;
         }
 
         bool _UpdateApplication ()
         {
-            return ApplicationDataLayer.UpDateApplication(this.ApplicationID, this.ApplicationStatus, this.LastStatusDate
+            return ApplicationDataLayer.UpDateApplication(this.ApplicationID, (byte)this.ApplicationStatus, this.LastStatusDate
                 , PaidFees); 
         }
 
@@ -86,6 +89,30 @@ namespace DVLD.Bussines_Layer.Application
                     return _UpdateApplication ();
             }
             return false ;
+        }
+
+        public static DataTable GetAllApplications ()
+        {
+            return ApplicationDataLayer.GetAllApplications();
+        }
+
+        public static clsApplication FindApplication (int ApplicationID)
+        {
+            int ApplicatioPersonID = -1, CreatedByUserID = -1, ApplicationTypeID = -1; ;
+            enApplicationStatus ApplicationStatus = enApplicationStatus.New; 
+            DateTime ApplicationDate = DateTime.Now , LastStatus = DateTime.Now ;
+            decimal PaidFees = 0; 
+            byte b = (byte)ApplicationStatus;
+
+            if (ApplicationDataLayer.FindApplicationByID(ApplicationID , ref ApplicatioPersonID, ref ApplicationDate,
+              ref ApplicationTypeID ,ref  b , ref LastStatus , ref PaidFees , 
+              ref CreatedByUserID ))
+            {
+                ApplicationStatus = (enApplicationStatus)b;
+                return new clsApplication(ApplicationID, ApplicatioPersonID, ApplicationTypeID,
+                      ApplicationStatus, ApplicationDate, LastStatus, PaidFees, CreatedByUserID ); 
+            }
+            return null; 
         }
 
     }

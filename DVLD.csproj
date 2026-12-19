@@ -47,6 +47,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Bussines Layer\LocalDrivingLicenseApplicationsBussinessLayer.cs" />
+    <Compile Include="Data Access Layer\LocalDrivingLicenseApplicationsDataLayer.cs" />
     <Compile Include="UI\ApplicationType\EditApplicationType.cs">
       <SubType>Form</SubType>
     </Compile>
