@@ -15,14 +15,14 @@ namespace DVLD.UserPresntion
 {
     public partial class ChangePassword : Form
     {
-        clsUser User;
+        
         public ChangePassword(int UserID)
         {
-            User = clsUser.FindUserByID(UserID);
+           
           
 
             InitializeComponent();
-            userCard1.LoadUserInfo(User.UserID);
+            userCard1.LoadUserInfo(clsGlobalUser.GlobalUser.UserID);
             
         }
 
@@ -51,7 +51,7 @@ namespace DVLD.UserPresntion
 
 
            
-             if (PasswordHelper.Hash( txCurrentPassword.Text) != User.PasswordHash)
+             if (PasswordHelper.Hash( txCurrentPassword.Text) != clsGlobalUser.GlobalUser.PasswordHash)
             {
                 e.Cancel = false;
                 errorProvider1.SetError(txCurrentPassword, "Wrong Password !");
@@ -96,7 +96,7 @@ namespace DVLD.UserPresntion
 
         bool UserChangePassword (string oldPassword, string newPassword)
         {
-            return User.ChangePassword(oldPassword, newPassword);
+            return clsGlobalUser.GlobalUser.ChangePassword(oldPassword, newPassword);
         }
 
         private void btClose_Click(object sender, EventArgs e)
@@ -111,7 +111,7 @@ namespace DVLD.UserPresntion
                 MessageBox.Show("Filed Is Required !"); 
                 return;
             }    
-            if (User.ChangePassword(txCurrentPassword.Text, txNewPassword.Text))
+            if (clsGlobalUser.GlobalUser.ChangePassword(txCurrentPassword.Text, txNewPassword.Text))
             {
                 MessageBox.Show("Password Succ Change");
             }

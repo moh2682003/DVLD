@@ -15,7 +15,7 @@ namespace DVLD.Bussines_Layer
         public int LicenseClassID { get; set; }
 
         public enMode Mode;
-        clsLocalDrivingLicenseApplication ()
+        public clsLocalDrivingLicenseApplication ()
         {
             LocalDrivingLicenseApplicationID = -1; 
             LicenseClassID = -1;

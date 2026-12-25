@@ -12,7 +12,7 @@ namespace PersonData
     {
         public static bool FindPeopleByID(int PersonID, ref string FirstlName, ref string MidName, ref string LastName, ref DateTime DataOFBirth,
             ref string Phone, ref string Email, ref string Country, ref string NationilityNumber,
-            ref string ImagePath, ref string Address, ref string Gender)
+            ref string ImagePath, ref string Address, ref string Gender , ref int Age)
         {
             bool IsFind = false;
 
@@ -43,6 +43,7 @@ namespace PersonData
                     NationilityNumber = (string)Reader["NationalityNumber"];
                     Address = (string)Reader["Address"];
                     Gender = (string)Reader["Gender"];
+                    Age = (int)Reader["Age"]; 
 
 
                     if (Reader["ImagePath"] != DBNull.Value)
@@ -252,7 +253,7 @@ namespace PersonData
 
             SqlConnection connection = new SqlConnection(DataAccess.Connection);
 
-            string Query = "SELECT  [PersonID] , [FirstName] , [MidelName] , [LastName] , [BirthDay] , [Phone] , [Email] , [NationalityNumber] , [Address]  , [Country] , [Gender] From Person\r\n";
+            string Query = "SELECT  [PersonID] , [FirstName] , [MidelName] , [LastName] , [BirthDay] , [Phone] , [Email] , [NationalityNumber] , [Address]  , [Country] , [Gender] , [Age]  From Person\r\n";
 
             SqlCommand command = new SqlCommand(Query, connection);
 
@@ -275,7 +276,7 @@ namespace PersonData
 
         public static bool FindByNationalNumber(ref int PersonID, ref string FirstName, ref string MidName, ref string LastName,
             ref DateTime BirthDay, ref string Phone, ref string Email, ref string Country, string NationalNumber,
-            ref string ImagePath, ref string Address, ref string Gender)
+            ref string ImagePath, ref string Address, ref string Gender , ref int Age)
         {
             bool IsFind = false;
 
@@ -306,6 +307,7 @@ namespace PersonData
                     Country = (string)Reader["Country"];
                     Address = (string)Reader["Address"];
                     Gender = (string)Reader["Gender"];
+                    Age = (int)Reader["Age"];
 
                     
                 }

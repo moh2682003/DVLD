@@ -39,9 +39,11 @@ namespace PersonBussinessLayer
 
         public string Gender { get; set; }
 
+        public int Age { get; set; }
+        
 
         clsPerson(int personID , string firstname , string midname ,string lastname , DateTime dataOfbirth,
-           string phone , string email , string country , string nationalitynumber,string imagePath , string Address ,string gender )
+           string phone , string email , string country , string nationalitynumber,string imagePath , string Address ,string gender , int age)
         {
             this.PersonID = personID;
             this.FirstName = firstname;
@@ -56,6 +58,7 @@ namespace PersonBussinessLayer
             this.Address = Address;
             this.Gender = gender;
             this.Mode = enMode.UpDate;
+            this.Age = age; 
         }
 
         public clsPerson()
@@ -83,10 +86,12 @@ namespace PersonBussinessLayer
                 , ImagePath = string.Empty;
             DateTime DateOfBirthDay = DateTime.Now;
 
-            if (PersonDataLayer.FindPeopleByID(PersonID,ref FirstName, ref MidName , ref LastName,ref DateOfBirthDay,
-                ref Phone, ref Email, ref nationality, ref  NationalNumber, ref  ImagePath , ref Address,ref Gender))
+            int Age = 0 ;
 
-                    return new clsPerson(PersonID,FirstName,MidName,LastName, DateOfBirthDay,Phone, Email, nationality, NationalNumber, ImagePath,Address, Gender);
+            if (PersonDataLayer.FindPeopleByID(PersonID,ref FirstName, ref MidName , ref LastName,ref DateOfBirthDay,
+                ref Phone, ref Email, ref nationality, ref  NationalNumber, ref  ImagePath , ref Address,ref Gender , ref Age))
+
+                    return new clsPerson(PersonID,FirstName,MidName,LastName, DateOfBirthDay,Phone, Email, nationality, NationalNumber, ImagePath,Address, Gender, Age);
            
             else return null;
 
@@ -144,12 +149,14 @@ namespace PersonBussinessLayer
             string FirstName = string.Empty, MidName = string.Empty, LastName = string.Empty, Phone = string.Empty, Email = string.Empty
                 , Country = string.Empty, ImagePath = string.Empty, Address = string.Empty, Gender = string.Empty;
 
-            DateTime BirthDay = DateTime.Now; 
+            DateTime BirthDay = DateTime.Now;
+
+            int Age = 0 ; 
 
             if (PersonDataLayer.FindByNationalNumber(ref PersonID , ref FirstName , ref MidName , ref LastName , ref BirthDay ,
-               ref Phone , ref Email , ref Country , NationalNumber , ref ImagePath , ref Address , ref Gender ))
+               ref Phone , ref Email , ref Country , NationalNumber , ref ImagePath , ref Address , ref Gender , ref Age ))
                 return new clsPerson(PersonID ,  FirstName , MidName , LastName , BirthDay ,
-                    Phone , Email ,  Country , NationalNumber , ImagePath,  Address ,   Gender );
+                    Phone , Email ,  Country , NationalNumber , ImagePath,  Address ,   Gender , Age);
 
 
             return null;

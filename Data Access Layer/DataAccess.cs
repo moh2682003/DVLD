@@ -9,6 +9,7 @@ namespace DVLD.Data_Access_Layer
 {
     internal class DataAccess
     {
-        public static string Connection = ConfigurationManager.ConnectionStrings["DVLDConnection"].ConnectionString;
+        public static string Connection =
+            ConfigurationManager.ConnectionStrings["DVLDConnection"]?.ConnectionString;
     }
 }

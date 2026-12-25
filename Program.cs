@@ -1,5 +1,7 @@
 ﻿using DVLD.ApplicationType;
 using DVLD.TestType;
+using DVLD.UI.DrivingApplication;
+using DVLD.UI.LocalDriverLicense;
 using DVLD.UserPresntion;
 using System;
 using System.Collections.Generic;
@@ -19,13 +21,13 @@ namespace DVLD
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            //Application.Run(new Login());
+            Application.Run(new Login());
            
             
             
             
             //Test Run 
-          Application.Run(new TestForm());
+            //Application.Run(new LocalDrivingApplication());
         }
     }
 }

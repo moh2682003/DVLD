@@ -93,5 +93,10 @@ namespace DVLD.Used_Control
             personCard1.LoadPersonInfo(PersonID);
             RaisePersonFound(PersonID);
         }
+
+        private void personCard1_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

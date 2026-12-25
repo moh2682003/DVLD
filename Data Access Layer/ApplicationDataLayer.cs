@@ -146,7 +146,26 @@ namespace DVLD.Data_Access_Layer.Application
 
             SqlConnection connection = new SqlConnection (DataAccess.Connection);
 
-            string Query = "SELECT * FROM Applications"; 
+            string Query = @"SELECT 
+    LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationID,
+    Applications.ApplicationID, 
+    LicenseClasses.ClassName, 
+    (Person.FirstName + ' ' + ISNULL(Person.MidelName + ' ', '') + Person.LastName) AS FullName, 
+    Applications.ApplicationDate, 
+    CASE Applications.ApplicationStatus
+        WHEN 1 THEN 'New'
+        WHEN 2 THEN 'Cancelled'
+        WHEN 3 THEN 'Completed'
+        ELSE 'Unknown'
+    END AS Status, 
+    Person.NationalityNumber
+FROM 
+    Applications 
+    INNER JOIN Person ON Applications.ApplicantPersonID = Person.PersonID 
+    INNER JOIN LocalDrivingLicenseApplications ON Applications.ApplicationID = LocalDrivingLicenseApplications.ApplicationID
+    INNER JOIN LicenseClasses ON LocalDrivingLicenseApplications.LicenseClassID = LicenseClasses.LicenseClassID
+
+"; 
 
             SqlCommand command = new SqlCommand (Query, connection);
 
@@ -168,7 +187,30 @@ namespace DVLD.Data_Access_Layer.Application
             return dt; 
 
         }
-    
+        
+        public static bool DosePersonHaveSameActiveApplication (int ApplicantPersonID, int LicenseClassID)
+        {
+            bool Active = false;
+
+            SqlConnection connection = new SqlConnection (DataAccess.Connection);
+
+            string Query = "\r\nSELECT TOP 1 1 FROM DosePersonHaveSameActiveApplication WHERE ApplicantPersonID = @ApplicantPersonID AND LicenseClassID = @LicenseClassID AND ApplicationStatus IN (1, 3)\r\n";
+
+            SqlCommand command = new SqlCommand (Query, connection);
+
+            command.Parameters.AddWithValue("@ApplicantPersonID", ApplicantPersonID);
+            command.Parameters.AddWithValue("@LicenseClassID", LicenseClassID);
+
+            try
+            {
+                connection.Open ();
+                Active = command.ExecuteScalar() != null;  
+            }
+            catch(Exception ex) { Console.WriteLine(ex.Message);   }
+            finally { connection.Close();}
+
+            return Active; 
+        }
 
 
 

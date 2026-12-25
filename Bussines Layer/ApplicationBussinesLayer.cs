@@ -1,4 +1,5 @@
-﻿using DVLD.Data_Access_Layer.Application;
+﻿using DVLD.Bussines_Layer.LicencesClasses;
+using DVLD.Data_Access_Layer.Application;
 using DVLD.Helpers;
 using DVLD.UserPresntion;
 using System;
@@ -113,6 +114,11 @@ namespace DVLD.Bussines_Layer.Application
                       ApplicationStatus, ApplicationDate, LastStatus, PaidFees, CreatedByUserID ); 
             }
             return null; 
+        }
+
+        public static bool DoseApplicationActive (int ApplicantPersonID ,int LicenseClassID)
+        {
+            return ApplicationDataLayer.DosePersonHaveSameActiveApplication(ApplicantPersonID, LicenseClassID);
         }
 
     }

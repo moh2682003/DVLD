@@ -14,7 +14,7 @@ namespace DVLD
 {
     public partial class Login : Form
     {
-        clsUser User; 
+        
         public Login()
         {
             InitializeComponent();
@@ -29,19 +29,19 @@ namespace DVLD
             
             if (clsUser.LoginUser(txUserName.Text , PasswordHelper.Hash(txPassword.Text)))
             {
-                User = clsUser.dFindUserByUserName(txUserName.Text);
+                clsGlobalUser.GlobalUser = clsUser.dFindUserByUserName(txUserName.Text);
 
-                if (User.IsActive)
+                if (clsGlobalUser.GlobalUser.IsActive)
                 {
                     if (chRemmberMe.Checked)
                     {
-                        RememberMeHelper.SaveLoginInfo(User.UserName);
+                        RememberMeHelper.SaveLoginInfo(clsGlobalUser.GlobalUser.UserName);
                     }
                     else 
                     {
                         RememberMeHelper.DeleteLoginInfo();
                     }
-                        Form frm = new MinForm(User);
+                        Form frm = new MinForm(clsGlobalUser.GlobalUser);
                         frm.ShowDialog();   
                     txPassword.Text = string.Empty;
                 }

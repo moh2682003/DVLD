@@ -108,6 +108,7 @@
             this.personCard1.PersonID = 0;
             this.personCard1.Size = new System.Drawing.Size(966, 339);
             this.personCard1.TabIndex = 1;
+            this.personCard1.Load += new System.EventHandler(this.personCard1_Load);
             // 
             // PersonFinder
             // 
@@ -116,7 +117,7 @@
             this.Controls.Add(this.personCard1);
             this.Controls.Add(this.groupBox1);
             this.Name = "PersonFinder";
-            this.Size = new System.Drawing.Size(966, 470);
+            this.Size = new System.Drawing.Size(966, 542);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.ResumeLayout(false);

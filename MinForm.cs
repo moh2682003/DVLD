@@ -1,4 +1,7 @@
 ﻿using DVLD.ApplicationType;
+using DVLD.Helpers;
+using DVLD.TestType; 
+using DVLD.UI.LocalDriverLicense;
 using DVLD.Used_Control;
 using DVLD.UserPresntion;
 using System;
@@ -9,9 +12,10 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using DVLD.TestType; 
 using System.Windows.Forms;
 using UsersBussinesLayer;
+using DVLD.UI.DrivingApplication;
+
 
 
 
@@ -19,13 +23,13 @@ namespace DVLD
 {
     public partial class MinForm : Form
     {
-        clsUser User; 
+        
         
         public MinForm(clsUser user)
         {
             InitializeComponent();
 
-            this.User = user;
+            
         }
 
        
@@ -77,14 +81,46 @@ namespace DVLD
 
         private void userDetilsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Form frm = new UserDetails(User.UserID);
+            Form frm = new UserDetails(clsGlobalUser.GlobalUser.UserID);
             frm .ShowDialog();
         }
 
         private void changePasswordToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Form frm = new ChangePassword(User.UserID);
+            Form frm = new ChangePassword(clsGlobalUser.GlobalUser.UserID);
             frm .ShowDialog();
+        }
+
+        private void menuStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+
+        }
+
+        private void newDrivaingLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form frm = new NewLocalDriverLicenses(clsGlobalUser.GlobalUser.UserID);
+            frm .ShowDialog();
+        }
+
+        private void manageApplicationToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void localLicenseToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            Form frm = new LocalDrivingApplication();
+            frm .ShowDialog();
+        }
+
+        private void internationalLicenseToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void drivingLicencesServiecesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
