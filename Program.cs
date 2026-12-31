@@ -27,7 +27,7 @@ namespace DVLD
             
             
             //Test Run 
-            Application.Run(new TestForm());
+            Application.Run(new LocalDrivingApplication());
         }
     }
 }

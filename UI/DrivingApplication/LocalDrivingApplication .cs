@@ -15,14 +15,39 @@ namespace DVLD.UI.DrivingApplication
 {
     public partial class LocalDrivingApplication : Form
     {
+        DataTable dt = new DataTable();
+        DataView dv = new DataView();
         public LocalDrivingApplication()
         {
             InitializeComponent();
         }
 
+        void _EnableFilter ()
+        {
+            if (cbFilterBy.SelectedIndex != 0)
+            {
+                txFilterBy.Visible = true;
+            }
+        }
+
+
+        readonly Dictionary<string, string> _filterColumns = new Dictionary<string, string>
+{
+    { "App. ID", "ApplicationID" },
+    { "Full Name", "FullName" },
+    { "Status", "Status" },
+    { "National No", "NationalityNumber" }
+};
+
         void _Refresh()
         {
-            dataGridView1.DataSource = clsLocalDrivingLicenseApplication.GetAllApplications();
+            txFilterBy.Visible = false; 
+            _EnableFilter ();
+            cbFilterBy.SelectedIndex = 0;
+            dt = clsLocalDrivingLicenseApplication.GetAllApplications();
+            dv = new DataView(dt);
+            dataGridView1.DataSource = dv; 
+            
         }
 
         private void LocalDrivingApplication_Load(object sender, EventArgs e)
@@ -79,6 +104,36 @@ namespace DVLD.UI.DrivingApplication
             Form frm = new NewLocalDriverLicenses(clsGlobalUser.GlobalUser.UserID);
             frm.ShowDialog();
             _Refresh();
+        }
+
+        private void cbFilterBy_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            txFilterBy.Text = ""; 
+
+            if (cbFilterBy.SelectedIndex == 0)
+            {
+                txFilterBy.Visible = false;
+                if (dv != null) dv.RowFilter = "";
+            }
+            else
+            {
+                txFilterBy.Visible =true;
+                txFilterBy.Focus(); 
+            }
+        }
+
+        private void txFilterBy_TextChanged(object sender, EventArgs e)
+        {
+            if (cbFilterBy.SelectedIndex == 0)
+                return;
+            if (dv == null)
+                return;
+
+            string columnName;
+            if (!_filterColumns.TryGetValue(cbFilterBy.Text.Trim(), out columnName))
+                return;
+
+            FilterHelper.ApplyFilter(columnName, txFilterBy.Text, dv);
         }
     }
 }

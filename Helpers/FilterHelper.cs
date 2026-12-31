@@ -27,7 +27,7 @@ namespace DVLD.Helpers
             if (col.DataType == typeof(int))
             {
                 if (int.TryParse(value.Trim(), out int number))
-                    dv.RowFilter = $"{columnName} = {number}";
+                    dv.RowFilter = $"[{columnName}] = {number}";
                 else
                     dv.RowFilter = "";
 
@@ -36,7 +36,7 @@ namespace DVLD.Helpers
 
             string SafeValue = value.Trim().Replace("'", "''");
 
-            dv.RowFilter = ($"{columnName} LIKE '{SafeValue}%'");
+            dv.RowFilter = $"[{columnName}] LIKE '{SafeValue}%'";
 
 
         }

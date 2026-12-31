@@ -104,10 +104,10 @@
     <Compile Include="UI\LocalDriverLicense\NewLocalDriverLicenses.Designer.cs">
       <DependentUpon>NewLocalDriverLicenses.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\Person Presntetion\AddAndEditPerson.cs">
+    <Compile Include="UI\PersonPresntetion\AddAndEditPerson.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Person Presntetion\AddAndEditPerson.Designer.cs">
+    <Compile Include="UI\PersonPresntetion\AddAndEditPerson.Designer.cs">
       <DependentUpon>AddAndEditPerson.cs</DependentUpon>
     </Compile>
     <Compile Include="TestForm.cs">
@@ -116,16 +116,16 @@
     <Compile Include="TestForm.Designer.cs">
       <DependentUpon>TestForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\Person Presntetion\PersonDetailsForm.cs">
+    <Compile Include="UI\PersonPresntetion\PersonDetailsForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Person Presntetion\PersonDetailsForm.Designer.cs">
+    <Compile Include="UI\PersonPresntetion\PersonDetailsForm.Designer.cs">
       <DependentUpon>PersonDetailsForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\Person Presntetion\ManagePeople.cs">
+    <Compile Include="UI\PersonPresntetion\ManagePeople.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Person Presntetion\ManagePeople.Designer.cs">
+    <Compile Include="UI\PersonPresntetion\ManagePeople.Designer.cs">
       <DependentUpon>ManagePeople.cs</DependentUpon>
     </Compile>
     <Compile Include="MinForm.cs">
@@ -211,13 +211,13 @@
     <EmbeddedResource Include="UI\LocalDriverLicense\NewLocalDriverLicenses.resx">
       <DependentUpon>NewLocalDriverLicenses.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\Person Presntetion\AddAndEditPerson.resx">
+    <EmbeddedResource Include="UI\PersonPresntetion\AddAndEditPerson.resx">
       <DependentUpon>AddAndEditPerson.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\Person Presntetion\PersonDetailsForm.resx">
+    <EmbeddedResource Include="UI\PersonPresntetion\PersonDetailsForm.resx">
       <DependentUpon>PersonDetailsForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\Person Presntetion\ManagePeople.resx">
+    <EmbeddedResource Include="UI\PersonPresntetion\ManagePeople.resx">
       <DependentUpon>ManagePeople.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MinForm.resx">

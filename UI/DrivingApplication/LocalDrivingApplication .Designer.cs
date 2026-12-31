@@ -31,6 +31,9 @@
             this.label1 = new System.Windows.Forms.Label();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.btAddNewApp = new System.Windows.Forms.Button();
+            this.label2 = new System.Windows.Forms.Label();
+            this.cbFilterBy = new System.Windows.Forms.ComboBox();
+            this.txFilterBy = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -68,11 +71,48 @@
             this.btAddNewApp.UseVisualStyleBackColor = true;
             this.btAddNewApp.Click += new System.EventHandler(this.btAddNewApp_Click);
             // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Location = new System.Drawing.Point(8, 169);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(75, 20);
+            this.label2.TabIndex = 3;
+            this.label2.Text = "FilterBy";
+            // 
+            // cbFilterBy
+            // 
+            this.cbFilterBy.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbFilterBy.FormattingEnabled = true;
+            this.cbFilterBy.Items.AddRange(new object[] {
+            "None",
+            "App. ID",
+            "Full Name ",
+            "Status",
+            "National No"});
+            this.cbFilterBy.Location = new System.Drawing.Point(93, 165);
+            this.cbFilterBy.Name = "cbFilterBy";
+            this.cbFilterBy.Size = new System.Drawing.Size(223, 24);
+            this.cbFilterBy.TabIndex = 4;
+            this.cbFilterBy.SelectedIndexChanged += new System.EventHandler(this.cbFilterBy_SelectedIndexChanged);
+            // 
+            // txFilterBy
+            // 
+            this.txFilterBy.Location = new System.Drawing.Point(322, 167);
+            this.txFilterBy.Name = "txFilterBy";
+            this.txFilterBy.Size = new System.Drawing.Size(238, 22);
+            this.txFilterBy.TabIndex = 5;
+            this.txFilterBy.TextChanged += new System.EventHandler(this.txFilterBy_TextChanged);
+            // 
             // LocalDrivingApplication
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1533, 598);
+            this.Controls.Add(this.txFilterBy);
+            this.Controls.Add(this.cbFilterBy);
+            this.Controls.Add(this.label2);
             this.Controls.Add(this.btAddNewApp);
             this.Controls.Add(this.dataGridView1);
             this.Controls.Add(this.label1);
@@ -90,5 +130,8 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.Button btAddNewApp;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.ComboBox cbFilterBy;
+        private System.Windows.Forms.TextBox txFilterBy;
     }
 }
