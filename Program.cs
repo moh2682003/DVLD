@@ -21,13 +21,13 @@ namespace DVLD
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Login());
+            //Application.Run(new Login());
            
             
             
             
             //Test Run 
-            //Application.Run(new LocalDrivingApplication());
+            Application.Run(new TestForm());
         }
     }
 }

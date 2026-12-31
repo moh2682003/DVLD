@@ -26,6 +26,8 @@ namespace DVLD.UI.LocalDriverLicense
 
         clsApplicationType NewApplicationType;
 
+        int NewLocal = (int)enApplicationType.NewLocalDriving ;
+   
 
         clsLocalDrivingLicenseApplication app = new clsLocalDrivingLicenseApplication();
 
@@ -47,7 +49,7 @@ namespace DVLD.UI.LocalDriverLicense
         {
             btNext.Enabled = false; 
             personFinder1.PersonFound += personFinder1_PersonFound;
-            NewApplicationType = clsApplicationType.FindApplicationByID(1);
+            NewApplicationType = clsApplicationType.FindApplicationByID(NewLocal);
             btSave.Enabled = false;
         }
 

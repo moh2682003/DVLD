@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using DVLD.Data_Access_Layer;
+using DVLD.Helpers;
 using PersonData;
 
 
@@ -13,7 +14,7 @@ namespace PersonBussinessLayer
 {
     public class clsPerson
     {
-        enum enMode { AddNew = 1 , UpDate = 2 };
+        
 
         enMode Mode = enMode.AddNew;
         public int PersonID { get; set; }
@@ -57,7 +58,7 @@ namespace PersonBussinessLayer
             this.ImagePath = imagePath;
             this.Address = Address;
             this.Gender = gender;
-            this.Mode = enMode.UpDate;
+            this.Mode = enMode.Update;
             this.Age = age; 
         }
 
@@ -127,11 +128,11 @@ namespace PersonBussinessLayer
                 case enMode.AddNew:
                     if (_AddNewPerson())
                     {
-                       Mode = enMode.UpDate;
+                       Mode = enMode.Update;
                        return true;
                     }
                     else return false;
-                case enMode.UpDate:
+                case enMode.Update:
                     return _UpDatePerson();
             }
             return false ;

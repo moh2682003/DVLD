@@ -12,9 +12,9 @@ namespace UsersBussinesLayer
 {
     public class clsUser
     {
-        enum enMode { Addnew = 1, UpDate = 2 };
+       
 
-        enMode _Mode = enMode.Addnew;
+        enMode _Mode = enMode.AddNew;
 
         public int UserID { get; set; }
         public string UserName { get; set; }
@@ -29,7 +29,7 @@ namespace UsersBussinesLayer
         {
             this.PersonID = PersonID;
             this.UserID = UserID;
-            this._Mode = enMode.UpDate;
+            this._Mode = enMode.Update;
             this.UserName = userName;
             this.PasswordHash = userPassword;
             this.IsActive = isActive;
@@ -97,14 +97,14 @@ namespace UsersBussinesLayer
         {
             switch (_Mode)
             {
-                case enMode.Addnew:
+                case enMode.AddNew:
                     if (_AddNewUser())
                     {
-                        _Mode = enMode.UpDate;
+                        _Mode = enMode.Update;
                         return true;
                     }
                     else return false;
-                case enMode.UpDate:
+                case enMode.Update:
                     return _UpDateUser();
             }
             return false;

@@ -1,12 +1,12 @@
 ﻿using DVLD.Bussines_Layer.Application;
 using DVLD.Bussines_Layer.LicencesClasses;
 using DVLD.Data_Access_Layer;
+using DVLD.Helpers;
 using System;
 using System.Data;
 
 namespace DVLD.Bussines_Layer
 {
-   public enum enMode { AddNew = 1 ,  Update = 2 } 
 
     public class clsLocalDrivingLicenseApplication : clsApplication
     {
@@ -14,7 +14,7 @@ namespace DVLD.Bussines_Layer
 
         public int LicenseClassID { get; set; }
 
-        public enMode Mode;
+        enMode Mode { get; set; }
         public clsLocalDrivingLicenseApplication ()
         {
             LocalDrivingLicenseApplicationID = -1; 

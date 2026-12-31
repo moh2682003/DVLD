@@ -44,19 +44,23 @@ namespace DVLD
 
         private void button1_Click(object sender, EventArgs e)
         {
-
+            dataGridView1.DataSource = TestAppointmentsDataLayer.ScreenAppointments(1, 1);
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
 
+             
+            if (TestAppointmentsDataLayer.HasOpenAppointments(1, 1) == true )
+                MessageBox.Show("HasOpen ");
+            else
+                MessageBox.Show("Allow"); 
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
 
 
-           
 
 
 
@@ -64,7 +68,13 @@ namespace DVLD
 
         private void button6_Click(object sender, EventArgs e)
         {
-           
+
+            if (TestAppointmentsDataLayer.HasPassedTest(1, 2) == true)
+            {
+                MessageBox.Show("Succ");
+            }
+            else
+                MessageBox.Show("Fuck U "); 
         }
     }
 }

@@ -30,7 +30,6 @@ namespace DVLD.Bussines_Layer.Application
 
         public int CreatedUserID { get; set; }
 
-        enum enMode { AddNew = 1, UpDate = 2 };
 
         enMode _Mode = enMode.AddNew;
 
@@ -44,7 +43,7 @@ namespace DVLD.Bussines_Layer.Application
             this.LastStatusDate = lastStatusDate;
             this.PaidFees = paidFees;
             this.CreatedUserID = createdUserID;
-            this._Mode = enMode.UpDate;
+            this._Mode = enMode.Update;
 
         }
 
@@ -82,11 +81,11 @@ namespace DVLD.Bussines_Layer.Application
                 case enMode.AddNew:
                     if (_AddNewApplication())
                     {
-                       _Mode =  enMode.UpDate; 
+                       _Mode =  enMode.Update; 
                         return true ;
                     }
                     break; 
-                case enMode.UpDate:
+                case enMode.Update:
                     return _UpdateApplication ();
             }
             return false ;

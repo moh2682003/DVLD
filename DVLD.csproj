@@ -47,8 +47,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Bussines Layer\TestAppointmentsBussinesLayer.cs" />
     <Compile Include="Bussines Layer\LocalDrivingLicenseApplicationsBussinessLayer.cs" />
+    <Compile Include="Data Access Layer\TestAppointmensDataLayer.cs" />
     <Compile Include="Data Access Layer\LocalDrivingLicenseApplicationsDataLayer.cs" />
+    <Compile Include="Helpers\enMode.cs" />
+    <Compile Include="Helpers\enApplicationType.cs" />
     <Compile Include="Helpers\clsGlobalUser.cs" />
     <Compile Include="UI\ApplicationType\EditApplicationType.cs">
       <SubType>Form</SubType>
