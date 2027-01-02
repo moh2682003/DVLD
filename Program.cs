@@ -1,5 +1,6 @@
 ﻿using DVLD.ApplicationType;
 using DVLD.TestType;
+using DVLD.UI;
 using DVLD.UI.DrivingApplication;
 using DVLD.UI.LocalDriverLicense;
 using DVLD.UserPresntion;
@@ -27,7 +28,12 @@ namespace DVLD
             
             
             //Test Run 
-            Application.Run(new LocalDrivingApplication());
+            Application.Run(new TestForm());
+
+
+            // Debug Run 
+            //Application.Run(new TestAppointment());
+
         }
     }
 }

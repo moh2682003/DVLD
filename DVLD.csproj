@@ -51,6 +51,7 @@
     <Compile Include="Bussines Layer\LocalDrivingLicenseApplicationsBussinessLayer.cs" />
     <Compile Include="Data Access Layer\TestAppointmensDataLayer.cs" />
     <Compile Include="Data Access Layer\LocalDrivingLicenseApplicationsDataLayer.cs" />
+    <Compile Include="Helpers\enTestType.cs" />
     <Compile Include="Helpers\enMode.cs" />
     <Compile Include="Helpers\enApplicationType.cs" />
     <Compile Include="Helpers\clsGlobalUser.cs" />
@@ -97,6 +98,18 @@
     </Compile>
     <Compile Include="UI\DrivingApplication\LocalDrivingApplication .Designer.cs">
       <DependentUpon>LocalDrivingApplication .cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\TestAppointments\ScheduleTest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\TestAppointments\ScheduleTest.Designer.cs">
+      <DependentUpon>ScheduleTest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\TestAppointments\TestAppointment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\TestAppointments\TestAppointment.Designer.cs">
+      <DependentUpon>TestAppointment.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\LocalDriverLicense\NewLocalDriverLicenses.cs">
       <SubType>Form</SubType>
@@ -196,6 +209,18 @@
     <Compile Include="UI\UserPresntion\ManageUser.Designer.cs">
       <DependentUpon>ManageUser.cs</DependentUpon>
     </Compile>
+    <Compile Include="Used Control\DrivingLicenseApplication.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Used Control\DrivingLicenseApplication.Designer.cs">
+      <DependentUpon>DrivingLicenseApplication.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Used Control\ApplicationBasicInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Used Control\ApplicationBasicInfo.Designer.cs">
+      <DependentUpon>ApplicationBasicInfo.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="UI\ApplicationType\EditApplicationType.resx">
       <DependentUpon>EditApplicationType.cs</DependentUpon>
     </EmbeddedResource>
@@ -236,6 +261,12 @@
     <EmbeddedResource Include="TestForm.resx">
       <DependentUpon>TestForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UI\TestAppointments\ScheduleTest.resx">
+      <DependentUpon>ScheduleTest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\TestAppointments\TestAppointment.resx">
+      <DependentUpon>TestAppointment.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\TestType\EditTestType.resx">
       <DependentUpon>EditTestType.cs</DependentUpon>
     </EmbeddedResource>
@@ -265,6 +296,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\UserPresntion\UserDetails.resx">
       <DependentUpon>UserDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Used Control\DrivingLicenseApplication.resx">
+      <DependentUpon>DrivingLicenseApplication.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Used Control\ApplicationBasicInfo.resx">
+      <DependentUpon>ApplicationBasicInfo.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="App.config.example" />
     <None Include="Properties\Settings.settings">
@@ -381,6 +418,18 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Icons\International 32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Icons\AddAppointment 32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Icons\Vision Test 32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Icons\Written Test 32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Icons\Street Test 32.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

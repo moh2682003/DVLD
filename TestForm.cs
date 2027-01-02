@@ -49,12 +49,7 @@ namespace DVLD
 
         private void button2_Click(object sender, EventArgs e)
         {
-
-             
-            if (TestAppointmentsDataLayer.HasOpenAppointments(1, 1) == true )
-                MessageBox.Show("HasOpen ");
-            else
-                MessageBox.Show("Allow"); 
+            //drivingLicenseApplication1.LoadAppInfo(1); 
         }
 
         private void button3_Click(object sender, EventArgs e)
@@ -69,12 +64,9 @@ namespace DVLD
         private void button6_Click(object sender, EventArgs e)
         {
 
-            if (TestAppointmentsDataLayer.HasPassedTest(1, 2) == true)
-            {
-                MessageBox.Show("Succ");
-            }
-            else
-                MessageBox.Show("Fuck U "); 
+            int Count = clsTestAppointments.TrailCount(1, 2);
+
+            MessageBox.Show(Count.ToString()); 
         }
     }
 }
