@@ -37,7 +37,7 @@
             this.userControl11.Location = new System.Drawing.Point(23, 73);
             this.userControl11.Name = "userControl11";
             this.userControl11.PersonID = 0;
-            this.userControl11.Size = new System.Drawing.Size(910, 312);
+            this.userControl11.Size = new System.Drawing.Size(947, 312);
             this.userControl11.TabIndex = 0;
             this.userControl11.Load += new System.EventHandler(this.userControl11_Load);
             // 
@@ -56,7 +56,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(956, 450);
+            this.ClientSize = new System.Drawing.Size(999, 450);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.userControl11);
             this.Name = "PersonDetailsForm";
