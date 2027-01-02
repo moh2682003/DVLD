@@ -231,6 +231,44 @@ WHERE LocalDrivingAppID = @LocalAppID
             return HasOpenAppo;
         }
 
+
+        public static int TrialCount(int LocalAppID, int TestTypeID)
+        {
+            int Count = -1 ;
+
+            SqlConnection connection = new SqlConnection(DataAccess.Connection);
+
+            string Query = @"SELECT COUNT(*) AS OpenCount
+FROM TestAppointments
+WHERE LocalDrivingAppID = @LocalAppID
+  AND TestTypeID = @TestTypeID ;";
+
+            SqlCommand command = new SqlCommand(Query, connection);
+
+            command.Parameters.AddWithValue("@LocalAppID", LocalAppID);
+            command.Parameters.AddWithValue("@TestTypeID", TestTypeID);
+
+
+            try
+            {
+                connection.Open();
+
+                object Result = command.ExecuteScalar();
+
+                if (Result != null)
+                {
+                    Count = Convert.ToInt32(Result);
+                }
+
+
+            }
+            catch (Exception ex) { Console.WriteLine(ex.Message); }
+            finally { connection.Close(); }
+
+            return Count;
+        }
+
+
         public static bool? HasPassedTest(int LocalAppID , int TestTypeID)
         {
             bool? HasPassed = null; 

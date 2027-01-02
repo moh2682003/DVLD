@@ -122,6 +122,10 @@ namespace DVLD.Bussines_Layer
             return TestAppointmentsDataLayer.HasOpenAppointments(LocalAppID, TestTypeID);
         }
 
+        public static int TrailCount(int LocalAppID, int TestTypeID)
+        {
+            return TestAppointmentsDataLayer.TrialCount(LocalAppID, TestTypeID);
+        }
         public static bool? HasPassedtest ( int LocalAppID , int TestTypeID )
         {
             return TestAppointmentsDataLayer.HasPassedTest(LocalAppID, TestTypeID);
