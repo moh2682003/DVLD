@@ -6,5 +6,5 @@ using System.Threading.Tasks;
 
 namespace DVLD.Helpers
 {
-      public enum enApplicationStatus { New = 1 , Canceled = 2 , Completed = 3 ,}
+      public enum enApplicationStatus { New = 1 , Cancelled = 2 , Completed = 3 ,}
 }
